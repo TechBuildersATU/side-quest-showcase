@@ -161,7 +161,8 @@ Quiz Night için yapıldı.
 Bu repo bir **vitrin**: ekran görüntüleri, uygulamanın nasıl çalıştığı ve birkaç örnek kod
 içerir. Kaynak kod kapalı bir repoda duruyor. Görsellerdeki isimler örnek veridir.
 
-Sorular ve sponsorluk için: [techbuilders@atu.edu.tr](mailto:techbuilders@atu.edu.tr)
+Sorular ve sponsorluk için: [techbuilders@atu.edu.tr](mailto:techbuilders@atu.edu.tr) veya
+[atutechbuilders@gmail.com](mailto:atutechbuilders@gmail.com)
 
 ---
 
