@@ -1,0 +1,148 @@
+/*
+ * Level fields (R3.1 "Jeton"): every stage paints the whole screen in its own colour field,
+ * so the stage reads from across the hall. The text tokens of each level are in tokens.css.
+ *
+ * Stage → level: waiting = lobby (dark, gold dot grid), free = sky blue (halftone),
+ * focus = yellow (quiet lines), quiz = curtain (dark, no pattern), game = grass (board grid),
+ * closing = fuchsia (sunburst).
+ *
+ * - .level-bg: the full field (gradient + pattern + grain), a fixed layer behind the content.
+ *   Its parent sets the level (.lv-<stage>) and `isolation: isolate`.
+ * - .lv-paint: the gradient only, for small surfaces such as the admin's stage chips.
+ * - --lv-lit: the light colour that fills an icon's lit part (src/components/icons).
+ */
+
+:root,
+.lv-waiting {
+	--lv-a: #2b261d;
+	--lv-b: #15120d;
+	--lv-k: #000000;
+	--lv-lit: #ffe14d;
+	--lv-pat:
+		radial-gradient(circle, rgb(255 225 77 / 0.22) 1.3px, transparent 1.8px) 0 0
+		/ 18px 18px;
+	--lv-patmask: radial-gradient(100% 70% at 50% 0%, #000, transparent 80%);
+	--lv-grain-blend: screen;
+	--lv-grain-op: 0.07;
+}
+
+.lv-free {
+	--lv-a: #a6e0ff;
+	--lv-b: #4fb3ff;
+	--lv-k: #1e86d6;
+	--lv-lit: #a6e0ff;
+	--lv-pat:
+		radial-gradient(circle, rgb(26 23 18 / 0.2) 1.6px, transparent 2.1px) 0 0 /
+		13px 13px;
+	--lv-patmask: linear-gradient(200deg, #000 0%, transparent 62%);
+	--lv-grain-blend: overlay;
+	--lv-grain-op: 0.55;
+}
+
+.lv-focus {
+	--lv-a: #ffe14d;
+	--lv-b: #ffbf1f;
+	--lv-k: #d99500;
+	--lv-lit: #ffe14d;
+	--lv-pat: repeating-linear-gradient(
+		0deg,
+		rgb(26 23 18 / 0.1) 0 2px,
+		transparent 2px 10px
+	);
+	--lv-patmask: linear-gradient(180deg, #000, transparent 70%);
+	--lv-grain-blend: overlay;
+	--lv-grain-op: 0.55;
+}
+
+.lv-quiz {
+	--lv-a: #16130e;
+	--lv-b: #0b0a08;
+	--lv-k: #000000;
+	--lv-lit: #ffe14d;
+	--lv-pat: none;
+	--lv-patmask: none;
+	--lv-grain-blend: screen;
+	--lv-grain-op: 0.05;
+}
+
+.lv-game {
+	--lv-a: #9af2b0;
+	--lv-b: #2bd27a;
+	--lv-k: #159a54;
+	--lv-lit: #9af2b0;
+	--lv-pat:
+		linear-gradient(rgb(26 23 18 / 0.11) 1.5px, transparent 1.5px) 0 0 / 28px
+		28px,
+		linear-gradient(90deg, rgb(26 23 18 / 0.11) 1.5px, transparent 1.5px) 0 0 /
+		28px 28px;
+	--lv-patmask: linear-gradient(180deg, #000, transparent 75%);
+	--lv-grain-blend: overlay;
+	--lv-grain-op: 0.55;
+}
+
+.lv-closing {
+	--lv-a: #ff7ab6;
+	--lv-b: #ff2e7e;
+	--lv-k: #c9105a;
+	--lv-lit: #ff7ab6;
+	--lv-pat: repeating-conic-gradient(
+		from -3deg at 50% -8%,
+		rgb(255 252 245 / 0.22) 0 5deg,
+		transparent 5deg 13deg
+	);
+	--lv-patmask: radial-gradient(130% 95% at 50% 0%, #000, transparent 72%);
+	--lv-grain-blend: overlay;
+	--lv-grain-op: 0.55;
+}
+
+:root {
+	/* Film grain: one small noise tile, repeated */
+	--lv-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+}
+
+/* A soft highlight top left, then the field from a to b */
+.level-bg,
+.lv-paint {
+	background:
+		radial-gradient(
+			90% 60% at 18% 0%,
+			color-mix(in oklab, var(--lv-a), white 22%),
+			transparent 65%
+		),
+		linear-gradient(172deg, var(--lv-a), var(--lv-b));
+}
+
+.lv-paint {
+	color: var(--foreground);
+}
+
+.level-bg {
+	position: fixed;
+	inset: 0;
+	z-index: -1;
+	pointer-events: none;
+}
+
+.level-bg::before,
+.level-bg::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+}
+
+.level-bg::before {
+	background: var(--lv-pat);
+	mask-image: var(--lv-patmask);
+}
+
+.level-bg::after {
+	background-image: var(--lv-grain);
+	background-size: 180px;
+	mix-blend-mode: var(--lv-grain-blend);
+	opacity: var(--lv-grain-op);
+}
+
+/* Inside a box instead of behind the screen: the style guide's level tiles */
+.level-bg[data-contained] {
+	position: absolute;
+}

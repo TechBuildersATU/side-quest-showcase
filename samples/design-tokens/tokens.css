@@ -1,0 +1,237 @@
+/*
+ * Side Quest design tokens: R3.1 "Jeton" (4 Dec 2026).
+ * Source of truth for the values: the design package, R3.1-jeton-mavi/jeton.css.
+ *
+ * The night is a game. Every stage is a level with its own colour field (src/styles/levels.css),
+ * so the text tokens depend on where they are read:
+ * - Level contexts (.lv-<stage>): bright levels carry ink text; the two dark levels (waiting,
+ *   quiz) carry paper text. Secondary grey text never sits on a bright level.
+ * - Paper context (cards, popovers, accent and secondary surfaces, .paper): ink text, the
+ *   secondary ink-2 and the dark status colours.
+ * :root is the waiting level (the lobby), so pages outside the participant shell start dark.
+ *
+ * Contrast pairs are checked for WCAG AA in tests/unit/tokens.test.ts: text ≥ 4.5:1 on both
+ * ends of every level gradient and on paper. No purple, no gradient text (CLAUDE.md §4.9).
+ */
+
+:root {
+	/* ── Palette ─────────────────────────────────────────────────────────── */
+	--murekkep: #1a1712; /* ink: text and the main key */
+	--murekkep2: #4a4337; /* secondary text, only on paper (9.5:1) */
+	--kagit: #fffcf5; /* paper: cards, tab bar, ticket */
+	--kagit2: #f2eadb; /* tile, pressed card */
+
+	/* Level fields: bright top (a), deeper bottom (b), depth edge (k) */
+	--sari-a: #ffe14d;
+	--sari-b: #ffbf1f;
+	--sari-k: #d99500;
+	--fusya-a: #ff7ab6;
+	--fusya-b: #ff2e7e;
+	--fusya-k: #c9105a;
+	--gok-a: #a6e0ff;
+	--gok-b: #4fb3ff;
+	--gok-k: #1e86d6;
+	--cim-a: #9af2b0;
+	--cim-b: #2bd27a;
+	--cim-k: #159a54;
+	--lobi-a: #2b261d;
+	--lobi-b: #15120d;
+	--perde-a: #16130e;
+	--perde-b: #0b0a08;
+	--bronz: #f0a35e;
+	--alarm: #d11f2b; /* only on paper: 5.2:1 */
+
+	/* Status surfaces: ink text on them */
+	--ok: #2bd27a; /* çim: 9.0:1 with ink */
+	--bad: #ff8f87; /* 7.9:1 with ink */
+
+	/* Stage colours for single-colour uses: the status bar (theme-color), small chips */
+	--stage-waiting: #2b261d;
+	--stage-waiting-fg: #fffcf5;
+	--stage-free: #a6e0ff;
+	--stage-free-fg: #1a1712;
+	--stage-focus: #ffe14d;
+	--stage-focus-fg: #1a1712;
+	--stage-quiz: #0b0a08;
+	--stage-quiz-fg: #ffe14d;
+	--stage-game: #9af2b0;
+	--stage-game-fg: #1a1712;
+	--stage-closing: #ff7ab6;
+	--stage-closing-fg: #1a1712;
+
+	/* ── Semantic tokens shared by every context ─────────────────────────── */
+	--card: #fffcf5;
+	--card-foreground: #1a1712;
+	--popover: #fffcf5;
+	--popover-foreground: #1a1712;
+	--accent: #fffcf5; /* announcements: a paper strip */
+	--accent-foreground: #1a1712;
+	--secondary: #fffcf5; /* the paper key */
+	--secondary-foreground: #1a1712;
+	--sun: #ffe14d; /* the jeton */
+	--sun-soft: #fff1a8;
+
+	--radius: 1rem;
+	--shadow-float: 0 1px 2px #1a171266, 0 16px 40px -12px #1a1712b3;
+
+	/* shadcn leftovers some primitives still read */
+	--chart-1: #ff2e7e;
+	--chart-2: #ffe14d;
+	--chart-3: #4fb3ff;
+	--chart-4: #f0a35e;
+	--chart-5: #2bd27a;
+}
+
+/* ── Dark levels: waiting (the lobby) and quiz (the curtain); :root too ──── */
+:root,
+.lv-waiting,
+.lv-quiz {
+	color-scheme: dark;
+
+	--background: #15120d;
+	--foreground: #fffcf5; /* 14.7:1 on lobi-a */
+	--muted: rgb(255 252 245 / 0.1);
+	--muted-foreground: #c9c2b4; /* 8.5:1 on lobi-a */
+	--border: rgb(255 252 245 / 0.16);
+	--border-strong: #fffcf5;
+	--input: #857c6e; /* 3.6:1 on lobi-a: field edges */
+
+	--primary: #ffe14d; /* the yellow key */
+	--primary-foreground: #1a1712;
+	--ring: #fffcf5;
+	--sun-text: #ffe14d;
+
+	--success: #9af2b0;
+	--danger: #ff8f87;
+	--destructive: #ff8f87;
+	--warning: #ffe14d;
+	--info: #a6e0ff;
+
+	/* Keys and card edges (src/styles/components.css) */
+	--key-main-bg: linear-gradient(175deg, #ffe14d, #ffbf1f); /* the yellow key */
+	--key-main-fg: #1a1712;
+	--key-main-edge: #d99500;
+	--key-ink-bg: #fffcf5; /* in the dark, the second key is paper */
+	--key-ink-fg: #1a1712;
+	--key-ink-edge: #6b6252;
+	--key-paper-bg: #fffcf5;
+	--key-paper-edge: #6b6252;
+	--key-off-bg: rgb(255 252 245 / 0.12);
+	--key-off-fg: rgb(255 252 245 / 0.55);
+	--card-edge: #000000;
+	--seg-bg: rgb(255 252 245 / 0.1);
+}
+
+.lv-quiz {
+	--background: #0b0a08;
+}
+
+/* ── Bright levels: free, focus, game, closing. Ink only. ─────────────────── */
+.lv-free,
+.lv-focus,
+.lv-game,
+.lv-closing {
+	color-scheme: light;
+
+	--foreground: #1a1712;
+	--muted: rgb(26 23 18 / 0.1);
+	--muted-foreground: #1a1712; /* no grey on a bright level */
+	--border: rgb(26 23 18 / 0.2);
+	--border-strong: #1a1712;
+	--input: #1a1712;
+
+	--primary: #1a1712; /* the ink key */
+	--primary-foreground: #fffcf5;
+	--ring: #1a1712;
+	--sun-text: #1a1712;
+
+	/* Status text on a level is ink; colour lives on paper and in chips */
+	--success: #1a1712;
+	--danger: #1a1712;
+	--destructive: #1a1712;
+	--warning: #1a1712;
+	--info: #1a1712;
+
+	--key-main-bg: #1a1712; /* the ink key */
+	--key-main-fg: #fffcf5;
+	--key-main-edge: #000000;
+	--key-ink-bg: #1a1712;
+	--key-ink-fg: #fffcf5;
+	--key-ink-edge: #000000;
+	--key-paper-bg: #fffcf5;
+	--key-paper-edge: var(--lv-k);
+	--key-off-bg: rgb(26 23 18 / 0.12);
+	--key-off-fg: rgb(26 23 18 / 0.55);
+	--card-edge: var(--lv-k);
+	--seg-bg: rgb(
+		255 252 245 / 0.3
+	); /* a paper tint: ink on it stays over 4.5:1 on every bright level */
+}
+
+.lv-free {
+	--background: #4fb3ff;
+}
+
+.lv-focus {
+	--background: #ffbf1f;
+}
+
+.lv-game {
+	--background: #2bd27a;
+}
+
+.lv-closing {
+	--background: #ff2e7e;
+}
+
+/* ── Paper: cards and every surface that is a card ────────────────────────── */
+.paper,
+.sq-card,
+.board,
+.bg-card,
+.bg-popover,
+.bg-accent,
+.bg-secondary {
+	color-scheme: light;
+
+	--background: #fffcf5;
+	--foreground: #1a1712;
+	--muted: #f2eadb;
+	--muted-foreground: #4a4337; /* 9.5:1 on kagit, 8.2:1 on kagit2 */
+	--border: rgb(26 23 18 / 0.12);
+	--border-strong: #1a1712;
+	--input: #1a1712;
+
+	--primary: #1a1712;
+	--primary-foreground: #fffcf5;
+	--ring: #1a1712;
+	--sun-text: #7a4f00; /* 7.0:1 */
+
+	--success: #0f6e3b; /* 6.2:1 */
+	--danger: #c81d29; /* alarm, a shade deeper: 5.6:1 on kagit, 4.8:1 on kagit2 */
+	--destructive: #c81d29;
+	--warning: #7a4f00; /* 7.0:1 */
+	--info: #125a96; /* 7.0:1 */
+
+	--key-main-bg: #1a1712;
+	--key-main-fg: #fffcf5;
+	--key-main-edge: #000000;
+	--key-ink-bg: #1a1712;
+	--key-ink-fg: #fffcf5;
+	--key-ink-edge: #000000;
+	--key-paper-bg: #f2eadb;
+	--key-paper-edge: #cbbd9e;
+	--key-off-bg: rgb(26 23 18 / 0.08);
+	--key-off-fg: rgb(26 23 18 / 0.5);
+	--card-edge: rgb(26 23 18 / 0.12);
+	--seg-bg: #f2eadb;
+}
+
+/* Inside a card the paper key and tiles are the second paper tone */
+.paper,
+.sq-card,
+.board,
+.bg-card,
+.bg-popover {
+	--secondary: #f2eadb;
+}
