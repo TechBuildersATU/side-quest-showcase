@@ -99,13 +99,9 @@ guests arrive.
 
 ```mermaid
 flowchart LR
-  P[Guests' phones] --> A["Next.js app on Vercel"]
-  S[Big screen] --> A
-  M[Organisers and staff] --> A
+  U["Guests' phones<br/>big screen<br/>organisers and staff"] -->|requests| A["Next.js app on Vercel"]
   A -->|database functions| D[("Supabase Postgres<br/>rules, row-level security, cron")]
-  D -->|Realtime broadcast| P
-  D -->|Realtime broadcast| S
-  D -->|Realtime broadcast| M
+  D -->|Realtime broadcast| U
   A --> F[("Storage<br/>task photos")]
   C[Scheduled function] -->|deletes photos after 5 days| F
 ```
