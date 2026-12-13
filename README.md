@@ -149,7 +149,8 @@ The team game of the night, **Signal**, is a separate project. For 30 minutes th
 teams of four on their phones. Every player sees only one piece of each puzzle and the app has no
 chat, so teams have to talk face to face. Four rounds lead to a final vault that needs the
 answers of the first three. Side Quest opens the game when the organisers switch to the Signal
-stage. Signal is still in development; screenshots will follow when its design is final.
+stage. Screenshots and code samples are in its own showcase:
+[signal-showcase](https://github.com/TechBuildersATU/signal-showcase).
 
 ## Türkçe
 
